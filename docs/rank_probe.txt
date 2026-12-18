@@ -1,0 +1,10 @@
+All 65536 subsets of [0,16), full and cut-dependent panels: pass
+type m |F| cap energy cut-ranks
+product 4 16 16 1296 1 1 1 1 1
+quadratic 4 7 2 91 1 4 4 2 1
+product 5 32 32 7776 1 1 1 1 1 1
+quadratic 5 13 2 325 1 4 10 5 2 1
+product 6 64 64 46656 1 1 1 1 1 1 1
+quadratic 6 31 2 1891 1 4 15 22 8 2 1
+product 7 128 128 279936 1 1 1 1 1 1 1 1
+quadratic 7 83 2 13695 1 4 16 47 50 14 4 1

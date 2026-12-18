@@ -1,0 +1,11 @@
+Prime 101: 2 odd cores, max bits 7, all dyadic multiples Sidon
+Prime 167: 4 odd cores, max bits 15, all dyadic multiples Sidon
+Prime 521: 8 odd cores, max bits 24, all dyadic multiples Sidon
+Prime 929: 16 odd cores, max bits 33, all dyadic multiples Sidon
+Prime 1879: 32 odd cores, max bits 44, all dyadic multiples Sidon
+Shell 7: 2 points; prefix 9
+Shell 15: 4 points; prefix 27
+Shell 25: 8 points; prefix 71
+Shell 35: 16 points; prefix 159
+Shell 46: 32 points; prefix 351
+All 46 transitions and all unordered sums of the final prefix checked

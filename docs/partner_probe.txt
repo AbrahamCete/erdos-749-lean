@@ -1,0 +1,14 @@
+g u width size mixed_max unordered_max max_fee strict_limit max_tax strict_limit
+1 2 128 4 2 1 32 256 4 400
+1 3 1458 9 3 1 612 1296 9 900
+1 4 8192 16 3 1 2176 4096 16 1600
+2 2 2048 16 5 2 2752 4096 815 1600
+2 3 118098 81 5 2 19188 46656 7281 8100
+catalog width templates points max_template_length
+16 206 513 3
+threshold global_short_pairs internal_short_pairs
+2 0 0
+4 162 162
+8 502 502
+16 816 816
+max response size by exact maximum designated hit count: [(0, 0), (1, 2), (2, 9), (3, 16)]

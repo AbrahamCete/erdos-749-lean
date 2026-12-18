@@ -1,0 +1,2 @@
+base 7 alphabet [0, 1, 4, 6] gap 8 middle pairs [(0, 6), (1, 0), (1, 6), (6, 4)]
+primes (11, 13) color pairs 36 max palettes by position (1, 1)
