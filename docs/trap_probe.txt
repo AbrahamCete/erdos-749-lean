@@ -1,8 +1,0 @@
-width 16 normalized templates 101 host size 323 diameter 68669700 ordered cap 4
-all 65536 response masks: peak = longest falling pattern
-max response size by peak: [(0, 0), (1, 1), (2, 5), (3, 11), (4, 15), (5, 16)]
-positions k length longest-falling ordered-cap
-10 0 1 1 1
-10 1 11 2 2
-10 2 56 3 6
-10 3 176 4 20

@@ -1,6 +1,0 @@
-Pair 0: (41,43); 4 products; layer 2 in [41,43]
-Pair 1: (127,137); 16 products; layer 4 in [5207,5891]
-Pair 2: (331,337); 64 products; layer 8 in [1723517,1985267]
-Pair 3: (797,809); 256 products; layer 16 in [1373643049,1606081003]
-Pair 4: (1979,1993); 1024 products; layer 32 in [2718439593971,3200919438979]
-Sidon: 1024 full products and 63 layered points; dyadic reuse verified on 5 nonempty steps

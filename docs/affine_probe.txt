@@ -1,4 +1,0 @@
-Steep lines N=14: 8802 lines, 58520 valid cutoff tests, largest support/bound=3/3
-Six-point Sidon sets in [0,24): 1910
-Histogram of optimal (one-line, two-line) misses: [((1, 0), 6), ((2, 0), 497), ((3, 0), 96), ((3, 1), 808), ((4, 2), 497), ((5, 4), 6)]
-Cancellation: 46656 paths, 1764 slopes, 27 final heights <=512, no step of height <=512

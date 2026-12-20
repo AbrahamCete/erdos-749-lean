@@ -1,218 +1,119 @@
-# Erdős #749 (`32z5xb`): Claim-to-Lean Map for Items 3–5
+# Erdős #749 (v2.0): Claim-to-Lean Map (Wave 1 + Wave 2)
 
-This note maps every English claim in **Items 3, 4, and 5** of submission `32z5xb`
-to its exact Lean 4 declaration, file location, and unpacked custom definitions in
-[`AbrahamCete/erdos-749-lean`](https://github.com/AbrahamCete/erdos-749-lean)
-(Zenodo v1.0: `https://doi.org/10.5281/zenodo.25400557`, Lean + Mathlib `v4.34.1`).
+This note maps every English claim in our **Erdős #749** public releases (Wave 1 submission `32z5xb` and Wave 2 v2.0) to its exact Lean 4 declaration, source file, verified line number, verbatim type signature, and unpacked custom definitions in [`AbrahamCete/erdos-749-lean`](https://github.com/AbrahamCete/erdos-749-lean) (Lean + Mathlib `v4.34.1`, **1,149 project modules, 20,207 declarations**, `lake build` 4,577 jobs / 0 warnings, `lake env leanchecker --fresh Erdos749` exit 0, axiom union strictly `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`).
 
-All 16 theorem names below are checked in `CheckAxioms.lean` and depend only on
-`[propext, Classical.choice, Quot.sound]`.
+**No proof or refutation of constant-cap Erdős #749 (`Erdos749.erdos_749`) is claimed.**
 
 ---
 
 ## Core shared primitives (bridge to `FormalConjectures` / `Mathlib`)
 
-All custom definitions in Items 3–5 unpack directly to `Set ℕ`, `Finset ℕ`, and
-the `FormalConjectures` interfaces in `Erdos749/Setup.lean`
-(`AdditiveCombinatorics.sumRep`, `Set.partialDensity`, `Set.lowerDensity`, `Set.upperDensity`):
+All custom definitions unpack directly to `Set ℕ`, `Finset ℕ`, and the verbatim `FormalConjectures` interfaces in `Erdos749/Setup.lean` (`AdditiveCombinatorics.sumRep`, `Set.partialDensity`, `Set.lowerDensity`, `Set.upperDensity`, `Erdos749.erdos_749`):
 
 | Symbol | File : Line | Exact Lean definition | Mathematical meaning |
 |---|---|---|---|
 | `box A N` | `Erdos749/Truncation.lean:11` | `(Finset.range N).filter (· ∈ A)` | Prefix $A \cap [0, N)$ as a `Finset ℕ`. |
+| `preCount A N` | `Erdos749/Truncation.lean:14` | `(box A N).card` (as `ℝ`) | Prefix counting function $A(N) = \#(A \cap [0, N))$. |
 | `window B u N` | `Erdos749/TrapWindows.lean:11` | `(Finset.Ico u (u + N)).filter (· ∈ B)` | Shifted window $B \cap [u, u+N)$. |
-| `ways D S n` | `Erdos749/Ways.lean:13` | `((D ×ˢ S).filter (fun t => t.1 + t.2 = n)).card` | Ordered mixed sum count $(1_D * 1_S)(n)$ for finite sets $D, S$. |
+| `ways D S n` | `Erdos749/Ways.lean:13` | `((D ×ˢ S).filter (fun t => t.1 + t.2 = n)).card` | Ordered mixed sum count $(1_D * 1_S)(n)$ for finite sets. |
 | `support S` | `Erdos749/Ways.lean:14` | `(S ×ˢ S).image (fun t => t.1 + t.2)` | Finite self-sumset $S + S$. |
 | `holes P N` | `Erdos749/Layers.lean:59` | `Finset.range N \ support P` | Missing sums in $[0, N) \setminus (P + P)$. |
-| `mixed D B n` | `Erdos749/TrapMix.lean:16` | `ways (box D (n + 1)) (box B (n + 1)) n` | Ordered mixed representation count $r_{D,B}(n) = (1_D * 1_B)(n)$ for $D, B : \mathrm{Set}\;\mathbb{N}$. Note `TrapMix.self`: `mixed B B n = sumRep B n`. |
+| `mixed D B n` | `Erdos749/TrapMix.lean:16` | `ways (box D (n + 1)) (box B (n + 1)) n` | Ordered mixed representation count $r_{D,B}(n) = (1_D * 1_B)(n)$; `TrapMix.self` gives `mixed B B n = sumRep B n`. |
 | `compatible D B k` | `Erdos749/TrapMix.lean:19` | `∀ n : ℕ, mixed D B n ≤ k` | Uniform mixed representation cap $\sup_n r_{D,B}(n) \le k$. |
+| `Harbor.refined x` | `Erdos749/HarborLogWindow.lean:45` | `x * (Real.log (Real.log x))^2 / (Real.log x)^2` | Rate function $R(e^x) = x(\log\log x)^2/(\log x)^2$, so `refined (Real.log t) = log t * (log log log t)^2 / (log log t)^2`. |
+| `Harbor.Pace A rate` | `Erdos749/HarborLogWindow.lean:77` | `∃ K : ℝ, 0 < K ∧ ∀ᶠ t : ℕ in atTop, (sumRep A t : ℝ) ≤ K * rate (Real.log t)` | Eventual pointwise representation ceiling $r_A(t) \ll \mathrm{rate}(\log t)$. |
+| `FiniteTest.test k C N` | `Erdos749/FiniteTable.lean:16` | `∃ F ∈ (range N).powerset, ∀ n ∈ range N, ways F F n ≤ C ∧ k*(holes F (n+1)).card ≤ n+1` | Anchored finite prefix test $T(k, C, N)$: cap $\le C$ on $[0,N)$ and at most $(n+1)/k$ holes below every $n+1 \le N$. (`k = 0` means zero holes.) |
+| `Wide.Row C N k` | `Erdos749/WideTable.lean:16` | `∀ {M D l : ℕ}, M ≤ N → C ≤ D → (k = 0 ∨ l ≤ k) → FiniteTest.test l D M` | Monotone table entry certified for all smaller horizons $M \le N$, larger caps $D \ge C$, and precisions $l \le k$ (or all $l$ when $k = 0$). |
 
 ---
 
-## Item 3 — Sharp short-pair threshold for extending infinite histories
+## Part A — Wave 2 Headline Theorems (New in v2.0)
 
-### Custom definitions (unpacked)
-- `Erdos749.Trap.Partner.near D N v` (`Erdos749/PartnerPairs.lean:20`):
-  `v.1 ∈ D ∧ v.2 ∈ D ∧ v.1 ≠ v.2 ∧ v.1 < v.2 + N ∧ v.2 < v.1 + N`
-  (ordered distinct pairs in $D^2$ with $0 < |v_1 - v_2| < N$).
-- `Erdos749.Trap.Partner.economy D p d` (`Erdos749/PartnerPairs.lean:23`):
-  `∀ (N : ℕ) (P : Finset Pair), (∀ v ∈ P, near D N v) → P.card ≤ d * N^(p + 1)`
-  (total short-pair volume $Q_D(N) \le d N^{p+1}$ with no endpoint cutoff).
-- `Erdos749.Trap.Partner.strong B g` (`Erdos749/PartnerCount.lean:45`):
-  `∃ C : ℕ, ∀ᶠ N in atTop, N^g ≤ C * (box B N).card^(2*g + 1)`
-  (i.e. $|B \cap [0, N)| \gg N^{g/(2g+1)}$ eventually).
-- `Erdos749.Trap.Envelope.fits D φ` (`Erdos749/EnvelopeVolume.lean:50`):
-  `∀ᶠ N in atTop, ∀ P : Finset Pair, (∀ v ∈ P, Partner.near D N v) → P.card ≤ N^(φ N)`
-  (i.e. $Q_D(N) \le N^{\varphi(N)}$ eventually).
-- `Erdos749.Trap.Envelope.faint B` (`Erdos749/EnvelopeSmall.lean:27`):
-  `∀ a : ℕ, 0 < a → ∀ᶠ N in atTop, ∀ u, (window B u N).card^a ≤ N`
-  (i.e. $\sup_u |B \cap [u, u+N)| \le N^{1/a}$ eventually for every $a \ge 1$, equivalently $\le N^\eta$ for every $\eta > 0$).
-- `Erdos749.Trap.Envelope.hostile D` (`Erdos749/EnvelopeThreshold.lean:16`):
-  `∀ k B, compatible D B k → faint B`
-  (every bounded-mixed companion $B$ of $D$ is `faint`).
-- `Erdos749.Trap.Envelope.guarantee p k` (`Erdos749/EnvelopePrice.lean:58`):
-  `∀ D, (∀ n, sumRep D n ≤ 4) → (∃ d, Partner.economy D p d) → ∃ B, Disjoint D B ∧ (∀ n, sumRep B n ≤ 2) ∧ compatible D B k ∧ Partner.strong B 1`.
+All declarations below appear in `CheckAxioms.lean` and pass with `[propext, Classical.choice, Quot.sound]` only.
 
-### Claim-to-theorem map
-1. **Polynomial short-pair volume gives growth $\gg N^{g/(2g+1)}$ and mixed cap $(2g+1)(2p+1)$**
-   - Theorem: `Erdos749.Trap.Partner.polynomial` (`Erdos749/PartnerPositive.lean:66`)
-   - Signature:
+### A1. Complete additive basis and lower-density sets with $R(N) = \frac{\log N\,(\log\log\log N)^2}{(\log\log N)^2}$
+1. **Complete basis covering every natural number ($A + A = \mathbb{N}$) with prefix-maximum bound**
+   - `Erdos749.Keel.complete` (`Erdos749/KeelComplete.lean:41`):
      ```lean
-     theorem polynomial (hg : 0 < g) (hc : ∀ n, sumRep D n ≤ c) (hd : economy D p d) :
-         ∃ B : Set ℕ, Disjoint D B ∧ (∀ n, sumRep B n ≤ 2*g) ∧
-           compatible D B (2*g + (4*g + 2)*p + 1) ∧ strong B g
+     theorem complete :
+         ∃ A : Set ℕ, (∀ t : ℕ, t ∈ A + A) ∧ Pace A refined
      ```
-     (Note algebraically `2*g + (4*g + 2)*p + 1 = (2*g + 1)*(2*p + 1)`.)
-   - Special cases without self cap on $D$: `Erdos749.Trap.Partner.linear` (`p = 0`, `PartnerPositive.lean:72`) and `Erdos749.Trap.Partner.below_four` (`∀ n, sumRep D n ≤ 3`, `PartnerPositive.lean:78`).
-2. **Optimal mixed budget $\Theta(p+1)$ for `sumRep D ≤ 4` and Sidon ($g=1$) response**
-   - Theorem: `Erdos749.Trap.Envelope.linear_budget` (`Erdos749/EnvelopePrice.lean:62`)
-   - Signature:
+   - `Erdos749.Keel.prefixes` (`Erdos749/KeelComplete.lean:77`):
      ```lean
-     theorem linear_budget (p : ℕ) :
-         guarantee p (6*p + 3) ∧ ∀ k, 4*(k + 2) ≤ p + 1 → ¬ guarantee p (k + 1)
+     theorem prefixes :
+         ∃ (A : Set ℕ) (K : ℝ), 0 < K ∧ (∀ t : ℕ, t ∈ A + A) ∧
+           ∀ᶠ N : ℕ in atTop, ∀ t ≤ N, (sumRep A t:ℝ) ≤ K * refined (log N)
      ```
-3. **Sharp iff threshold for existence of a hostile host (`c ≥ 4` and `φ → ∞`)**
-   - Theorem: `Erdos749.Trap.Envelope.threshold` (`Erdos749/EnvelopeThreshold.lean:75`)
-   - Signature:
+   - `Erdos749.Keel.table` (`Erdos749/KeelComplete.lean:105`):
      ```lean
-     theorem threshold (c : ℕ) (hm : Monotone φ) :
-         (∃ D : Set ℕ, (∀ n, sumRep D n ≤ c) ∧ fits D φ ∧ hostile D) ↔
-           4 ≤ c ∧ Tendsto φ atTop atTop
+     theorem table :
+         ∃ K : ℝ, 0 < K ∧ ∀ᶠ N : ℕ in atTop, ∀ k : ℕ,
+           FiniteTest.test k ⌈K * refined (log N)⌉₊ N
      ```
+   - **Scope caveat**: No thinness bound $A(N) = O(\sqrt{N})$ is claimed for `Keel.complete`/`prefixes`; the representation ceiling still grows with $N$.
+2. **Lower density $1$ (arbitrary divergent overhead over $\sqrt{N}$) and thin near-full lower density $1 - \varepsilon$ with the same $R(t)$ rate**
+   - `Erdos749.Jetty.full` (`Erdos749/JettyLimit.lean:15`):
+     ```lean
+     theorem full {G : ℕ → ℕ} (h : Tendsto G atTop atTop) :
+         ∃ A : Set ℕ, 1 ≤ (A+A).lowerDensity ∧ Pace A refined ∧
+           ∀ x : ℕ, 0 < x → preCount A x ≤ G x*√(x : ℝ)
+     ```
+   - `Erdos749.Jetty.fixed` (`Erdos749/JettyLimit.lean:47`):
+     ```lean
+     theorem fixed {ε : ℝ} (hε : 0 < ε) :
+         ∃ (A : Set ℕ) (D : ℝ), 0 < D ∧ 1-ε ≤ (A+A).lowerDensity ∧ Pace A refined ∧
+           ∀ x : ℕ, 0 < x → preCount A x ≤ D*√(x : ℝ)
+     ```
+
+### A2. Fixed-cap infinite sets ($B_2[g]$ growth exponents)
+1. **Ordered cap $4$ ($B_2[2]$) growth exponent up to $0.46028937$**
+   - `Erdos749.Glide.power_growth` (`Erdos749/GlideRun.lean:102`):
+     ```lean
+     theorem power_growth {α : ℝ} (hα : α < 46028937/100000000) :
+         ∃ A : Set ℕ, A.Infinite ∧ (∀ t, sumRep A t ≤ 4) ∧
+           ∀ᶠ N : ℕ in atTop, (N:ℝ)^α ≤ ((Erdos749.box A N).card : ℝ)
+     ```
+2. **Superpolynomially small exponent deficit $1/2 - g^{-r}$ at fixed ordered cap $2g$**
+   - `Erdos749.Canopy.superpolynomial` (`Erdos749/CanopyRate.lean:75`):
+     ```lean
+     theorem superpolynomial (r : ℕ) (hr : 0 < r) :
+         ∀ᶠ g : ℕ in atTop, ∃ A : Set ℕ, A.Infinite ∧ (∀ t, sumRep A t ≤ 2*g) ∧
+           ∀ᶠ N : ℕ in atTop, (N:ℝ)^(1/2 - 1/(g:ℝ)^r) ≤
+             ((Erdos749.box A N).card : ℝ)
+     ```
+   - **Scope caveat**: At fixed $g$, these lower bounds still lose a power of $N$ relative to $\sqrt{N}$ and do not give positive lower density for $A + A$.
+
+### A3. Exact finite characterization, finite zero-hole coverage, and barriers to negative methods
+1. **Exact finite reduction of `erdos_749`**:
+   - `Erdos749.FiniteTest.finite_iff` (`Erdos749/FiniteTable.lean:53`):
+     `theorem finite_iff : erdos_749 ↔ ∀ k > 0, ∃ C, ∀ N, test k C N`
+2. **Certified finite prefix table through $N = 262{,}144$ (including zero-hole coverage at cap $20$)**:
+   - `Erdos749.Wide.table` (`Erdos749/WideTable.lean:28`): certifies all rows in `problems/erdos-749/wave2/RESULTS.md` (`Row 4 256 4`, …, `Row 20 262144 0`).
+   - `Erdos749.Packed.all_scales` (`Erdos749/PackedBeam.lean:65`): `Fast C N` for all `N ≤ 262144`, `4 ≤ C`.
+3. **Barriers to specific negative-proof classes (scoped to their respective models)**:
+   - `Erdos749.Angular.Dual.no_nine` (`Erdos749/DualBound.lean:116`): rules out a ceiling `< 1` at cap $9$ (`4 ≤ g`) across the entire Wave 1 angular certificate class (not unrestricted Fourier methods).
+   - `Erdos749.Moment.Prism.criterion` (`Erdos749/PrismCriterion.lean:71`): exact threshold (`Cheap d c ↔ feasible k g`) in the separate-target, product-marginal model.
+   - `Erdos749.Moment.Vela.growing_no_tail` (`Erdos749/VelaLimit.lean:44`): rules out a positive gap (`¬ Tail s d J₀ L η`) in the cap-8 order-6 signed-square / degree-5 localizer class.
+   - `Erdos749.Moment.Apex.negation_iff` (`Erdos749/ApexComplete.lean:66`): `¬ erdos_749 ↔ ∃ k > 0, ∀ C, ∃ n d s, Nonempty (Proof false k C n d s)` (paired with `Erdos749.Moment.Apex.Proof.lower_bound` showing no fixed degree works for unbounded caps).
 
 ---
 
-## Item 4 — Sharp fourth-root & frozen-prefix mixed minimax laws
+## Part B — Wave 1 Claim-to-Lean Map (Items 3–5 of `32z5xb`, line number corrected)
 
-### 4A. Fourth-root law at cap 4 (`Erdos749/FourthCost.lean`, `Erdos749/AmpPeaks.lean`)
+*(All 323 Wave 1 modules are preserved verbatim in v2.0. The line number of `Erdos749.Mixed.arbitrary_old` is corrected below to `MixedArbitrary.lean:62`.)*
 
-#### Custom definitions (unpacked)
-- `Erdos749.Trap.Fourth.reach d t` (`Erdos749/FourthCost.lean:15`): `(t^4)^(8 * budget d t)`, an explicit finite upper bound on the target sum `n`.
-- `Erdos749.Trap.Fourth.calendar f` (`Erdos749/FourthSchedule.lean:18`): `8 ≤ f 0 ∧ ∀ i, 8 * f i ^ 2 ≤ f (i + 1)`.
-- `Erdos749.Trap.Amp.inks K` (`Erdos749/AmpPalette.lean:20`): `range K ×ˢ (univ : Finset Bool)` (cardinality `2 * K`).
-- `Erdos749.Trap.Amp.coloured B K` (`Erdos749/AmpPalette.lean:61`): `B` is covered by `2 * K` Sidon sets (`sumRep (C i) n ≤ 2`).
-- `Erdos749.Trap.Amp.sharp_on D K g` (`Erdos749/AmpClock.lean:43`): infinitely often in `i`, every `2*K`-Sidon-coloured `B` with `(B+B).partialDensity Set.univ (g i^4) ≥ 1/2` satisfies `g i < 512*(4*K)^2 * mixed D (box B (g i^4)) n` for some `n ∈ [g i^4, reach (4*K) (g i))`.
-- `Erdos749.Trap.Amp.paired D B b K f` (`Erdos749/AmpRate.lean:16`): `sumRep B ≤ 64*K+40`, `coloured B K`, `lowerDensity (B+B) = 0`, `(B+B).partialDensity Set.univ (f i^4) ≥ 1 - 1541/(K+6)` for all `i`, upper mixed bound `mixed D (box B N) n ^ 4 ≤ (2*K*(b+1))^4 * N` for all `N, n`, and matching lower bound `f i < 512*(4*K)^2 * mixed D (box B (f i^4)) n` infinitely often.
+### Item 3 — Sharp short-pair threshold for extending infinite histories
+- Helpers: `Partner.near` (`PartnerPairs.lean:20`), `Partner.economy` (`PartnerPairs.lean:23`), `Partner.strong` (`PartnerCount.lean:45`), `Envelope.fits` (`EnvelopeVolume.lean:50`), `Envelope.faint` (`EnvelopeSmall.lean:27`, bounding every shifted window), `Envelope.hostile` (`EnvelopeThreshold.lean:16`), `Envelope.guarantee` (`EnvelopePrice.lean:58`).
+- `Erdos749.Trap.Partner.polynomial` (`Erdos749/PartnerPositive.lean:66`), `linear` (`:72`), `below_four` (`:78`).
+- `Erdos749.Trap.Envelope.linear_budget` (`Erdos749/EnvelopePrice.lean:62`): $\Theta(p+1)$ optimality for Sidon ($g = 1$) responses against cap-4 hosts.
+- `Erdos749.Trap.Envelope.threshold` (`Erdos749/EnvelopeThreshold.lean:75`): iff characterization (`4 ≤ c ∧ Tendsto φ atTop atTop`) for monotone `φ`, with the stronger shifted-window conclusion `faint B`.
 
-#### Claim-to-theorem map
-1. **Worst-case mixed cost $\Theta(H^{1/4})$ at $H = t^4$ ($t \ge 1024 \cdot 16^2 = 262144$)**
-   - Theorem: `Erdos749.Trap.Fourth.sharp` (`Erdos749/FourthCost.lean:48`)
-   - Signature:
-     ```lean
-     theorem sharp (ht : 1024*16^2 ≤ t) :
-         (∀ D : Set ℕ, (∀ n, sumRep D n ≤ 4) →
-           ∃ B : Finset ℕ, B ⊆ range (t^4) ∧ t^2 ≤ 16*B.card ∧
-             (∀ n, ways B B n ≤ 2) ∧ ∀ n, mixed D B n ≤ t) ∧
-         (∃ G : Finset ℕ, G ⊆ range (reach 16 t) ∧ (∀ n, ways G G n ≤ 4) ∧
-           ∀ B ⊆ range (t^4), t^2 ≤ 16*B.card → (∀ n, ways B B n ≤ 3) →
-             ∃ n : ℕ, t^4 ≤ n ∧ n < reach 16 t ∧ t < 131072 * mixed G B n)
-     ```
-2. **Amplified near-full upper-density version for both players**
-   - Theorem: `Erdos749.Trap.Amp.peaks` (`Erdos749/AmpPeaks.lean:27`)
-   - Signature:
-     ```lean
-     theorem peaks {h : ℕ} (hh : 0 < h) {ε : ℝ} (he : 0 < ε) (φ : ℕ → ℕ) :
-         ∃ (D B : Set ℕ) (c b K : ℕ) (g : ℕ → ℕ), Fourth.calendar g ∧
-           (∀ n, sumRep D n ≤ c ∧ sumRep B n ≤ c) ∧
-           (1-ε ≤ (D+D).upperDensity) ∧ (1-ε ≤ (B+B).upperDensity) ∧
-           (D+D).lowerDensity = 0 ∧ (B+B).lowerDensity = 0 ∧
-           (∃ᶠ X in atTop, ∀ i < h, 1-ε ≤ (D+D).partialDensity Set.univ (X*slowRatio X^i)) ∧
-           (∀ i, 1-ε ≤ (B+B).partialDensity Set.univ (g i^4)) ∧
-           Flag.universal D φ ∧ sharp_on D K g ∧ paired D B b K g
-     ```
-   (Also see `Erdos749.Trap.Fourth.frozen` in `FourthCost.lean:29` and `Erdos749.Trap.Fourth.generic_match` / `matching_pair` in `FourthMatch.lean` for the unamplified calendar version.)
+### Item 4 — Sharp fourth-root & frozen-prefix mixed minimax laws
+- `Erdos749.Trap.Fourth.sharp` (`Erdos749/FourthCost.lean:48`): $\Theta(H^{1/4})$ minimax at $H = t^4$ ($t \ge 1024 \cdot 16^2$) for responses with $|B| \ge H^{1/2}/16$ (lower bound against a finite host `G ⊆ range (reach 16 t)`).
+- `Erdos749.Trap.Amp.peaks` (`Erdos749/AmpPeaks.lean:27`): amplified near-full upper-density version using `2 * K` Sidon colours (`Amp.coloured`, `AmpPalette.lean:61`).
+- `Erdos749.Mixed.arbitrary_old` (`Erdos749/MixedArbitrary.lean:62`) & `arbitrary_interval` (`Erdos749/MixedArbitrary.lean:116`): asymptotic arbitrary-old-set lower bound with old-set cap $\le 36 \log P / \log\log P$.
+- `Erdos749.Mixed.sharp_fresh` (`Erdos749/MixedUniform.lean:53`) & `power_fresh` (`Erdos749/MixedThreshold.lean:28`): asymptotic frozen-stage minimax with stage cap `allowance K * k` and hole tolerance `≤ 23 / K^2` (`K ≥ 8`).
 
----
-
-### 4B. Frozen-prefix mixed minimax laws (`Erdos749/MixedArbitrary.lean`, `MixedUniform.lean`, `MixedThreshold.lean`)
-
-#### Custom definitions (unpacked)
-- `Erdos749.Mixed.critical P` (`Erdos749/MixedArbitrary.lean:20`): `Real.log P / Real.log (Real.log P)`.
-- `Erdos749.Mixed.orderScale P L` (`Erdos749/MixedOrder.lean:15`): `Real.log (L * P) / Real.log (L * Real.log P)`.
-- `Erdos749.Mixed.volume K` (`Erdos749/MixedUpper.lean:28`): `(2 * K)^2`.
-- `Erdos749.Mixed.allowance K` (`Erdos749/MixedStage.lean:15`): `81920 * volume K`.
-- `Erdos749.Mixed.gap K` (`Erdos749/MixedFresh.lean:18`): `4 * (2 * volume K + 1)`.
-- `Erdos749.Mixed.cutoff K` (`Erdos749/MixedMinimax.lean:18`): `256 + 4*K + allowance K + (2*allowance K)^2 * (2*K)^4`.
-- `Erdos749.Mixed.stage N K C D` (`Erdos749/MixedStage.lean:17`):
-  `D ⊆ range N ∧ K^2 * (holes D N).card ≤ 23 * N ∧ ∀ n, ways D D n ≤ C`
-  (confined to `[0, N)`, missing at most a `23 / K^2` fraction of `[0, N)` in `D + D`, and self cap `≤ C`).
-- `Erdos749.Mixed.continuation D P L K C H` (`Erdos749/MixedFresh.lean:20`):
-  `∃ G, stage ((L*P)^2) K C G ∧ G ∩ range (P^2) = D ∧ ∀ n, ways D (G \ D) n ≤ H`
-  (extends frozen `D` to a stage `G` on `[0, (LP)^2)` with same self cap `C` and mixed cost `≤ H` on genuinely new elements `G \ D`).
-- `Erdos749.Mixed.forced D P L K C k` (`Erdos749/MixedFresh.lean:24`):
-  `∀ G, stage ((L*P)^2) K C G → ∃ n, k ≤ ways D (G \ D) n`
-  (lower bound holds even without requiring `G ∩ range (P^2) = D`).
-
-#### Claim-to-theorem map
-1. **Arbitrary-old-set lower bound $\Omega(\log P / \log\log P)$**
-   - Theorems: `Erdos749.Mixed.arbitrary_old` (`MixedArbitrary.lean:77`) and `Erdos749.Mixed.arbitrary_interval` (`MixedArbitrary.lean:116`)
-   - Signature (`arbitrary_old`):
-     ```lean
-     theorem arbitrary_old (hc : 0 < C) :
-         ∀ᶠ P : ℕ in atTop, ∃ D ⊆ range (P^2),
-           D.card ≤ P ∧ (D.card:ℝ)*(critical P)^2 ≤ 65536*P ∧
-           (∀ n, (ways D D n:ℝ) ≤ 36*critical P) ∧
-           ∀ F ⊆ range (C*P^2), P ≤ C*F.card → (∀ n, (ways F F n)^32 ≤ P) →
-             ∃ n, critical P ≤ 128*ways D F n
-     ```
-2. **Matching $\Theta_K(\log(LP) / \log(L \log P))$ minimax for universal extension of near-full frozen stages**
-   - Theorem: `Erdos749.Mixed.sharp_fresh` (`Erdos749/MixedUniform.lean:53`)
-   - Signature:
-     ```lean
-     theorem sharp_fresh (hK : 8 ≤ K) :
-         ∀ᶠ P : ℕ in atTop, ∀ L, gap K ≤ L → ∃ k : ℕ,
-           (k:ℝ) ≤ cutoff K * orderScale P L ∧ orderScale P L ≤ 68*k ∧
-           (∀ D, stage (P^2) K (allowance K*k) D →
-             continuation D P L K (allowance K*k) (4096*volume K*k)) ∧
-           (∃ D, stage (P^2) K (allowance K*k) D ∧
-             ∀ G, stage ((L*P)^2) K (allowance K*k) G →
-               ∃ n, k ≤ cutoff K * ways D (G \ D) n)
-     ```
-3. **Explicit power-gap family $N^{20k} = M^{20k+1}$ with linear-in-$k$ minimax cost**
-   - Theorem: `Erdos749.Mixed.power_fresh` (`Erdos749/MixedThreshold.lean:28`)
-   - Signature:
-     ```lean
-     theorem power_fresh (hK : 8 ≤ K) (hk : cutoff K ≤ k) (hu : 4*k ≤ u) :
-         let P := u^(40*k); let M := P^2; let N := (u^2*P)^2
-         N^(20*k) = M^(20*k+1) ∧
-         (∀ D, stage M K (allowance K*k) D →
-           continuation D P (u^2) K (allowance K*k) (4096*volume K*k)) ∧
-         (∃ D, stage M K (allowance K*k) D ∧
-           ∀ L, gap K ≤ L → L ≤ u^2 → forced D P L K ((k*u)^(2*k)) k) ∧
-         gap K ≤ u^2 ∧ allowance K*k ≤ (k*u)^(2*k)
-     ```
-
----
-
-## Item 5 — Multiscale peak constructions (`Erdos749/Clusters.lean`, `Erdos749/Peaks.lean`)
-
-These statements use **only** `FormalConjectures` / `Mathlib` primitives (`sumRep`, `partialDensity`, `upperDensity`, `lowerDensity`, `Finset.range`, `holes`, `ways`) plus the single helper `slowRatio n := ⌊Real.log (Real.log n)⌋₊` (`Erdos749/Clusters.lean:17`).
-
-1. **Infinite multiscale $\lfloor \log\log X \rfloor$-ratio construction (linear-in-$h$ cap, relaxation of Tao comment #5274)**
-   - Theorem: `Erdos749.Packets.Clusters.infinite_loglog` (`Erdos749/Clusters.lean:66`)
-   - Signature:
-     ```lean
-     theorem infinite_loglog (hh : 0 < h) {ε : ℝ} (he : 0 < ε) :
-         ∃ A : Set ℕ, (∀ n, sumRep A n ≤ 144*(64*⌈372/ε⌉₊ + 20)*(2*h + 4) + 48) ∧
-           (A + A).lowerDensity = 0 ∧
-           ∃ᶠ X in atTop, ∀ i < h, 1 - ε ≤ (A + A).partialDensity Set.univ (X * slowRatio X ^ i)
-     ```
-   - Finite nested-prefix companion: `Erdos749.Packets.Clusters.finite_loglog` (`Erdos749/Clusters.lean:56`):
-     ```lean
-     theorem finite_loglog (hh : 0 < h) (K : ℕ) :
-         ∀ᶠ X in atTop, ∃ P : ℕ → Finset ℕ, Monotone P ∧
-           (∀ i, P i ⊆ range (X * slowRatio X ^ i)) ∧
-           (∀ i < h, (K + 6) * (holes (P i) (X * slowRatio X ^ i)).card ≤ 372 * (X * slowRatio X ^ i)) ∧
-           (∀ i j n, ways (P i) (P j) n ≤ 144*(64*K + 20)*(2*h + 4) + 48)
-     ```
-2. **Infinite power-gap peak sequence $M_{j+1}^h \le M_j^{h+1}$**
-   - Theorem: `Erdos749.Packets.power_gap_witness` (`Erdos749/Peaks.lean:45`)
-   - Signature:
-     ```lean
-     theorem power_gap_witness (hh : 0 < h) {ε : ℝ} (he : 0 < ε) :
-         ∃ (A : Set ℕ) (M : ℕ → ℕ), StrictMono M ∧
-           (∀ j, M (j + 1)^h ≤ M j^(h + 1)) ∧
-           (∀ j, 1 - ε ≤ (A + A).partialDensity Set.univ (M j)) ∧
-           (∀ n, sumRep A n ≤ (64*⌈23/ε⌉₊ + 20)*(2*h + 6)) ∧
-           1 - ε ≤ (A + A).upperDensity ∧ (A + A).lowerDensity = 0
-     ```
-   (Explicit rational-error form: `Erdos749.Packets.recurrent_peaks`, `Erdos749/Peaks.lean:30`.)
+### Item 5 — Multiscale peak constructions
+- `Erdos749.Packets.Clusters.finite_loglog` (`Erdos749/Clusters.lean:56`) & `infinite_loglog` (`Erdos749/Clusters.lean:66`) with `slowRatio n := ⌊Real.log (Real.log n)⌋₊` (`Clusters.lean:17`).
+- `Erdos749.Packets.recurrent_peaks` (`Erdos749/Peaks.lean:30`) & `power_gap_witness` (`Erdos749/Peaks.lean:45`).
