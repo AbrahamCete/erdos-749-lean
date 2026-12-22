@@ -1,6 +1,8 @@
 # Erdős problem 749: kernel-checked partial theorems
 
 **The constant-cap problem remains open.** See the
+[Wave 4 synthesis](../../problems/erdos-749/wave4/RESULTS.md),
+[Wave 3 synthesis](../../problems/erdos-749/wave3/RESULTS.md),
 [Wave 2 synthesis](../../problems/erdos-749/wave2/RESULTS.md),
 [detailed results](../../problems/erdos-749/WAVE2_RESULTS.md) and
 [Wave 1 report](../../problems/erdos-749/RESULTS.md).
@@ -9,6 +11,48 @@ and ordered-convolution definitions from Formal Conjectures.
 `Erdos749.erdos_749 : Prop` is the open proposition, not a proof.
 [`CheckAxioms.lean`](CheckAxioms.lean) checks its right-hand side by
 definitional equality against the stated target.
+
+## Wave 4 entry points
+
+Let $M_A(j)=\max_{2^j\le t<2^{j+1}}r_A(t)$, counting ordered
+representations. [Wave 4](Erdos749/Wave4.lean) gives two different
+infinite sets. Inlet has a pointwise power saving but its sumset has
+lower density zero. Basin's sumset has ordinary density one but its
+power saving allows rare exceptional shells.
+
+| Result | Lean entry points (omit `Erdos749.`) |
+|---|---|
+| An infinite chain of near-complete cyclic panels with controlled consecutive switches | [`Reed.Power.rolling`](Erdos749/ReedRolling.lean) |
+| One finite set covering almost all of every band from $N$ through at least $N^{1+1/208}$, with all-target peak $\le(\log_2 N)^{2003/2004}$ | [`Sound.arcs`](Erdos749/SoundArc.lean) |
+| One infinite set with eventual prefix maximum $\le(\log_2 N)^{4007/4008}$, upper sumset density one and lower density zero | [`Inlet.runs`](Erdos749/InletCrest.lean) |
+| One infinite set with ordinary sumset density one, missed fraction $O((\log N)^{-1/1002})$, and $M_A(j)^{4008}\le j^{4007}$ except for $O(L^{1/1002})$ whole shells $j<L$ | [`Basin.basin`](Erdos749/BasinPinnacle.lean) |
+| Same construction, no shells omitted: $\sum_{j<L} M_A(j)^p\le 2^{1048}L^{p+1/1002}$ for all sufficiently large $L$ and all integers $p\ge4004$ | [`Basin.moments`](Erdos749/BasinMoment.lean) |
+
+The power-mean saving tends to zero as $p$ grows. Basin's uniform
+prefix maximum is only $O(\log N/\log\log N)$; for that statistic
+alone Wave 3's `Narrows` is stronger. See the [Wave 4 synthesis](../../problems/erdos-749/wave4/RESULTS.md)
+for the distinction between ordinary density and control at every target.
+
+## Wave 3 entry points
+
+Write $r_A(t)$ for ordered representations and $A(N)=\#(A\cap[0,N))$.
+Names omit `Erdos749.`. The [Wave 3 synthesis](../../problems/erdos-749/wave3/RESULTS.md)
+links all 27 proof notes.
+
+| Result | Lean entry points |
+|---|---|
+| One complete basis, $\max_{t\le N}r_A(t)=O(\log N/(\log\log N)^2)$, saving both triple-log factors from Keel | [`Narrows.prefixes`, `complete`, `table`](Erdos749/NarrowsComplete.lean) |
+| Nested subsets of one such basis, size $\le Hk\sqrt N$, lower sumset density $\ge1-2e^{-k^2}$; density one under any divergent size budget | [`Estuary.nested`](Erdos749/EstuaryShared.lean), [`fixed`](Erdos749/EstuaryBudget.lean), [`coupling`](Erdos749/EstuaryCoupling.lean) |
+| For every sufficiently large fixed $g$, global cap $2g$ and eventual $A(N)\ge N^{1/2-\delta(g)}$ with $\delta(g)=\exp(-(\log g/(2^{30}\log\log g))^2)$ | [`Ash.improved`](Erdos749/AshRate.lean), [`Spruce.improved`](Erdos749/SprucePlan.lean) |
+| Peak below every fixed positive power of $\log N$ eventually, logarithmic sumset density one | [`Fjord.exceptional`](Erdos749/FjordSummable.lean) |
+| Arbitrarily slow diverging representation bounds with upper density one and lower density zero; exact lower-density criteria | [`Grove.slow`](Erdos749/GroveSlow.lean), [`slow_iff`, `cofinal_iff`](Erdos749/GroveRate.lean), [`tolerance_iff`](Erdos749/GroveTolerance.lean) |
+| Recurrent differences in self-supporting networks; conditional $18/19$ ceiling at cap eight under nineteen economical cuts | [`Glacier.abundant`](Erdos749/GlacierAlpine.lean), [`Scree.nineteen`](Erdos749/ScreeCrest.lean), [`Spur.eight_debt`](Erdos749/SpurPressure.lean) |
+| Sufficient Fourier condition on a regular fixed-cap set, and necessary escape of energy under a disproof | [`Tide.white`, `tempest`](Erdos749/TideCrest.lean), [`probe_iff`](Erdos749/TideProbe.lean) |
+| Every prescribed $S(N)=O(N^\alpha)$, $0\le\alpha<1/2$, can be covered at constant cap with sumset density zero | [`Hearth.subroot`, `cover`](Erdos749/HearthCinder.lean), [`lists`](Erdos749/HearthPower.lean) |
+
+The complete-basis rate still diverges. The fixed-cap power loss is
+positive for every fixed $g$. Neither the stronger thin-set estimates
+nor the conditional obstructions settle the constant-cap question.
 
 ## Wave 2 entry points
 
@@ -50,6 +94,51 @@ lake env leanchecker --fresh Erdos749
   to `d13f23b723b8a846827a245b89c10fc7d3f11612`.
 * `Lean (version 4.34.1, x86_64-unknown-linux-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)`
 * `Lake version 5.0.0-src+5045d00 (Lean version 4.34.1)`
+
+## Wave 4 verification transcript — 22 December 2026 UTC
+
+The 1,708 prior proof files and the pinned dependency files match
+`50b37df`. The root retains every old line and adds only
+`import Erdos749.Wave4`. Its transitive imports cover all 186 new
+modules (57 Reed, 77 Sound, 31 Inlet, 20 Basin and the Wave 4 entry
+point), adding 3,386 declarations. The build used the pinned cache.
+
+All three commands exited 0 without warnings. The fresh replay checks
+the entire root, including Wave 4. A successful replay prints nothing.
+
+| Command | Observed result | Complete stdout and stderr |
+|---|---|---|
+| `lake build` | `Build completed successfully (5504 jobs).` | [286 bytes](verification/wave4/build.txt) |
+| `lake env lean CheckAxioms.lean` | `Axiom whitelist passed: 32611 declarations in 1895 project modules.` | [393,160 bytes](verification/wave4/axioms.txt) |
+| `lake env leanchecker --fresh Erdos749` | Exit 0, no output | [0 bytes](verification/wave4/leanchecker.txt) |
+
+The nine new signature and dependency reports use only
+`[propext, Classical.choice, Quot.sound]`. The final whitelist audit
+checks all declarations by module, including private auxiliaries.
+No `sorry`, `admit` or `native_decide` occurs in the project Lean sources.
+
+## Wave 3 verification transcript — 21 December 2026 UTC
+
+The dependency pins above and all 1,148 Wave 1–2 library source files
+match `539d374`. The old root imports remain verbatim; 27 new imports
+bring the full transitive closure to **1,709 project modules**, including
+the root. Wave 3 adds **560 modules and 9,018 declarations**.
+All three commands exited 0 without warnings. The build reused the
+pinned dependency cache; the separate kernel replay was fresh.
+
+| Command | Observed result | Complete stdout and stderr |
+|---|---|---|
+| `lake build` | `Build completed successfully (5149 jobs).` | [131 bytes](verification/wave3/build.txt) |
+| `lake env lean CheckAxioms.lean` | `Axiom whitelist passed: 29225 declarations in 1709 project modules.` | [390,148 bytes](verification/wave3/axioms.txt) |
+| `lake env leanchecker --fresh Erdos749` | Exit 0, no output | [0 bytes](verification/wave3/leanchecker.txt) |
+
+The audit adds 464 paired signatures and axiom reports. Of the 1,078
+individual dependency reports, 1,077 use
+`[propext, Classical.choice, Quot.sound]` and `Reef.PassageMenu` uses
+only `[propext, Quot.sound]`. The final module-based whitelist checks
+**every** declaration, including private auxiliaries. No proof placeholders
+or `native_decide` occur in the project Lean sources. The replay checks
+the imported proof terms, not the truth of the still-open proposition.
 
 ## Wave 2 verification transcript — 20 December 2026 UTC
 

@@ -1,4 +1,5 @@
 import Erdos749
+import Erdos749.Wave4
 import Lean
 
 open AdditiveCombinatorics Pointwise Erdos749 Filter Lean
@@ -1275,6 +1276,1014 @@ example : erdos_749 = (∀ ε > (0 : ℝ),
 #print axioms Erdos749.Keel.complete
 #print axioms Erdos749.Keel.prefixes
 #print axioms Erdos749.Keel.table
+
+-- Wave 3: dyadic calendars, mean shell peaks, and sparse pruning.
+#check Erdos749.Fjord.join_tile
+#check Erdos749.Fjord.within
+#check Erdos749.Fjord.fleet
+#check Erdos749.Fjord.guard_one
+#check Erdos749.Fjord.block
+#check Erdos749.Fjord.tree
+#check Erdos749.Fjord.calendar
+#check Erdos749.Fjord.thin
+#check Erdos749.Fjord.full
+#check Erdos749.Fjord.pruned
+#check Erdos749.Fjord.Capped.subpower
+#check Erdos749.Fjord.Sparse.growth
+#check Erdos749.Fjord.Sparse.log_full
+#check Erdos749.Fjord.Sparse.summable
+#check Erdos749.Fjord.exceptional
+#print axioms Erdos749.Fjord.join_tile
+#print axioms Erdos749.Fjord.within
+#print axioms Erdos749.Fjord.fleet
+#print axioms Erdos749.Fjord.guard_one
+#print axioms Erdos749.Fjord.block
+#print axioms Erdos749.Fjord.tree
+#print axioms Erdos749.Fjord.calendar
+#print axioms Erdos749.Fjord.thin
+#print axioms Erdos749.Fjord.full
+#print axioms Erdos749.Fjord.pruned
+#print axioms Erdos749.Fjord.Capped.subpower
+#print axioms Erdos749.Fjord.Sparse.growth
+#print axioms Erdos749.Fjord.Sparse.log_full
+#print axioms Erdos749.Fjord.Sparse.summable
+#print axioms Erdos749.Fjord.exceptional
+
+-- Wave 3: nonlocal repeated displacements and angular crowding
+#check Erdos749.Torrent.hilbert
+#check Erdos749.Torrent.order
+#check Erdos749.Torrent.press
+#check Erdos749.Torrent.pressure_gram
+#check Erdos749.Torrent.weighted_tail
+#check Erdos749.Torrent.certificate
+#check Erdos749.Torrent.uniform
+#check Erdos749.Torrent.avalanche
+#check Erdos749.Torrent.whole
+#check Erdos749.Torrent.ceiling
+#check Erdos749.Torrent.rectangle_count
+#check Erdos749.Torrent.clashes
+#check Erdos749.Torrent.crowds
+#check Erdos749.Torrent.arcs
+#check Erdos749.Torrent.surge
+#check Erdos749.Torrent.angular_ceiling
+#check Erdos749.Torrent.trim
+#check Erdos749.Torrent.interior_density
+#check Erdos749.Torrent.persistent
+#check Erdos749.Torrent.sparse_cones
+#check Erdos749.Torrent.interior_ceiling
+#print axioms Erdos749.Torrent.hilbert
+#print axioms Erdos749.Torrent.order
+#print axioms Erdos749.Torrent.press
+#print axioms Erdos749.Torrent.pressure_gram
+#print axioms Erdos749.Torrent.weighted_tail
+#print axioms Erdos749.Torrent.certificate
+#print axioms Erdos749.Torrent.uniform
+#print axioms Erdos749.Torrent.avalanche
+#print axioms Erdos749.Torrent.whole
+#print axioms Erdos749.Torrent.ceiling
+#print axioms Erdos749.Torrent.rectangle_count
+#print axioms Erdos749.Torrent.clashes
+#print axioms Erdos749.Torrent.crowds
+#print axioms Erdos749.Torrent.arcs
+#print axioms Erdos749.Torrent.surge
+#print axioms Erdos749.Torrent.angular_ceiling
+#print axioms Erdos749.Torrent.trim
+#print axioms Erdos749.Torrent.interior_density
+#print axioms Erdos749.Torrent.persistent
+#print axioms Erdos749.Torrent.sparse_cones
+#print axioms Erdos749.Torrent.interior_ceiling
+
+-- Wave 3: Larch — complete shells in every terminal power window
+#check Erdos749.Larch.supply
+#check Erdos749.Larch.select
+#check Erdos749.Larch.attach
+#check Erdos749.Larch.packages
+#check Erdos749.Larch.spaced
+#check Erdos749.Larch.grid
+#check Erdos749.Larch.digits
+#check Erdos749.Larch.previous
+#check Erdos749.Larch.window
+#check Erdos749.Larch.Rich.size
+#check Erdos749.Larch.mass_lower
+#check Erdos749.Larch.Rich.income
+#check Erdos749.Larch.fixed
+#print axioms Erdos749.Larch.supply
+#print axioms Erdos749.Larch.select
+#print axioms Erdos749.Larch.attach
+#print axioms Erdos749.Larch.packages
+#print axioms Erdos749.Larch.spaced
+#print axioms Erdos749.Larch.grid
+#print axioms Erdos749.Larch.digits
+#print axioms Erdos749.Larch.previous
+#print axioms Erdos749.Larch.window
+#print axioms Erdos749.Larch.Rich.size
+#print axioms Erdos749.Larch.mass_lower
+#print axioms Erdos749.Larch.Rich.income
+#print axioms Erdos749.Larch.fixed
+
+-- Wave 3: finite replay, arbitrary slow caps and the surplus-pair criterion
+#check Erdos749.Grove.fill
+#check Erdos749.Grove.selectors
+#check Erdos749.Grove.transfer
+#check Erdos749.Grove.crop
+#check Erdos749.Grove.recall
+#check Erdos749.Grove.durable
+#check Erdos749.Grove.gauge
+#check Erdos749.Grove.adaptive
+#check Erdos749.Grove.slow
+#check Erdos749.Grove.cost_iff
+#check Erdos749.Grove.cost_step
+#check Erdos749.Grove.divergent_iff
+#check Erdos749.Grove.edit
+#check Erdos749.Grove.majorant
+#check Erdos749.Grove.rate
+#check Erdos749.Grove.force
+#check Erdos749.Grove.force_often
+#check Erdos749.Grove.cofinal_iff
+#check Erdos749.Grove.slow_iff
+#check Erdos749.Grove.clean
+#check Erdos749.Grove.spill
+#check Erdos749.Grove.alert
+#check Erdos749.Grove.raid
+#check Erdos749.Grove.alarm
+#check Erdos749.Grove.tolerance_iff
+#check Erdos749.Grove.excess_iff
+#check Erdos749.Grove.separation
+#print axioms Erdos749.Grove.fill
+#print axioms Erdos749.Grove.selectors
+#print axioms Erdos749.Grove.transfer
+#print axioms Erdos749.Grove.crop
+#print axioms Erdos749.Grove.recall
+#print axioms Erdos749.Grove.durable
+#print axioms Erdos749.Grove.gauge
+#print axioms Erdos749.Grove.adaptive
+#print axioms Erdos749.Grove.slow
+#print axioms Erdos749.Grove.cost_iff
+#print axioms Erdos749.Grove.cost_step
+#print axioms Erdos749.Grove.divergent_iff
+#print axioms Erdos749.Grove.edit
+#print axioms Erdos749.Grove.majorant
+#print axioms Erdos749.Grove.rate
+#print axioms Erdos749.Grove.force
+#print axioms Erdos749.Grove.force_often
+#print axioms Erdos749.Grove.cofinal_iff
+#print axioms Erdos749.Grove.slow_iff
+#print axioms Erdos749.Grove.clean
+#print axioms Erdos749.Grove.spill
+#print axioms Erdos749.Grove.alert
+#print axioms Erdos749.Grove.raid
+#print axioms Erdos749.Grove.alarm
+#print axioms Erdos749.Grove.tolerance_iff
+#print axioms Erdos749.Grove.excess_iff
+#print axioms Erdos749.Grove.separation
+
+-- Wave 3: near-optimal complementary cyclic arms, arbitrary triangular lifts and drift
+#check Erdos749.Delta.wheel
+#check Erdos749.Delta.frame
+#check Erdos749.Delta.ruler_cap
+#check Erdos749.Delta.pieces
+#check Erdos749.Delta.screen_size
+#check Erdos749.Delta.screen_cap
+#check Erdos749.Delta.cover
+#check Erdos749.Delta.pierce
+#check Erdos749.Delta.screen_mixed
+#check Erdos749.Delta.delta
+#check Erdos749.Delta.layer_bound
+#check Erdos749.Delta.layer_cover
+#check Erdos749.Delta.Arms.strip
+#check Erdos749.Delta.Arms.stack
+#check Erdos749.Delta.column
+#check Erdos749.Delta.columns
+#check Erdos749.Delta.screen_volume
+#check Erdos749.Delta.crest
+#check Erdos749.Delta.split
+#check Erdos749.Delta.branch
+#check Erdos749.Delta.drift
+#print axioms Erdos749.Delta.wheel
+#print axioms Erdos749.Delta.frame
+#print axioms Erdos749.Delta.ruler_cap
+#print axioms Erdos749.Delta.pieces
+#print axioms Erdos749.Delta.screen_size
+#print axioms Erdos749.Delta.screen_cap
+#print axioms Erdos749.Delta.cover
+#print axioms Erdos749.Delta.pierce
+#print axioms Erdos749.Delta.screen_mixed
+#print axioms Erdos749.Delta.delta
+#print axioms Erdos749.Delta.layer_bound
+#print axioms Erdos749.Delta.layer_cover
+#print axioms Erdos749.Delta.Arms.strip
+#print axioms Erdos749.Delta.Arms.stack
+#print axioms Erdos749.Delta.column
+#print axioms Erdos749.Delta.columns
+#print axioms Erdos749.Delta.screen_volume
+#print axioms Erdos749.Delta.crest
+#print axioms Erdos749.Delta.split
+#print axioms Erdos749.Delta.branch
+#print axioms Erdos749.Delta.drift
+
+-- Wave 3: smooth zipper trees, two-sided shifts and fixed-cap superlinear log savings
+#check Erdos749.Cedar.pairing
+#check Erdos749.Cedar.drum
+#check Erdos749.Cedar.grains
+#check Erdos749.Cedar.approximate
+#check Erdos749.Cedar.compress
+#check Erdos749.Cedar.Code.exists_code
+#check Erdos749.Cedar.zipper
+#check Erdos749.Cedar.Code.path
+#check Erdos749.Cedar.Plan.packed
+#check Erdos749.Cedar.Plan.census
+#check Erdos749.Cedar.Bridge.compare
+#check Erdos749.Cedar.Plan.bridge
+#check Erdos749.Cedar.transfer
+#check Erdos749.Cedar.Joint.uniform
+#check Erdos749.Cedar.Move.charge
+#check Erdos749.Cedar.Plan.general
+#check Erdos749.Cedar.Plan.valid
+#check Erdos749.Cedar.Plan.Valid.head
+#check Erdos749.Cedar.partial_reset
+#check Erdos749.Cedar.Plan.release
+#check Erdos749.Cedar.Plan.choice
+#check Erdos749.Cedar.Plan.moment
+#check Erdos749.Cedar.Plan.rare
+#check Erdos749.Cedar.Plan.grant
+#check Erdos749.Cedar.Batch.growth
+#check Erdos749.Cedar.power_growth
+#check Erdos749.Cedar.Balance.cap
+#check Erdos749.Cedar.scheme_cap
+#check Erdos749.Cedar.scale_bound
+#check Erdos749.Cedar.logarithmic
+#check Erdos749.Cedar.improved
+#print axioms Erdos749.Cedar.pairing
+#print axioms Erdos749.Cedar.drum
+#print axioms Erdos749.Cedar.grains
+#print axioms Erdos749.Cedar.approximate
+#print axioms Erdos749.Cedar.compress
+#print axioms Erdos749.Cedar.Code.exists_code
+#print axioms Erdos749.Cedar.zipper
+#print axioms Erdos749.Cedar.Code.path
+#print axioms Erdos749.Cedar.Plan.packed
+#print axioms Erdos749.Cedar.Plan.census
+#print axioms Erdos749.Cedar.Bridge.compare
+#print axioms Erdos749.Cedar.Plan.bridge
+#print axioms Erdos749.Cedar.transfer
+#print axioms Erdos749.Cedar.Joint.uniform
+#print axioms Erdos749.Cedar.Move.charge
+#print axioms Erdos749.Cedar.Plan.general
+#print axioms Erdos749.Cedar.Plan.valid
+#print axioms Erdos749.Cedar.Plan.Valid.head
+#print axioms Erdos749.Cedar.partial_reset
+#print axioms Erdos749.Cedar.Plan.release
+#print axioms Erdos749.Cedar.Plan.choice
+#print axioms Erdos749.Cedar.Plan.moment
+#print axioms Erdos749.Cedar.Plan.rare
+#print axioms Erdos749.Cedar.Plan.grant
+#print axioms Erdos749.Cedar.Batch.growth
+#print axioms Erdos749.Cedar.power_growth
+#print axioms Erdos749.Cedar.Balance.cap
+#print axioms Erdos749.Cedar.scheme_cap
+#print axioms Erdos749.Cedar.scale_bound
+#print axioms Erdos749.Cedar.logarithmic
+#print axioms Erdos749.Cedar.improved
+
+-- Wave 3: clustered headers, one triple logarithm saved.
+#check Erdos749.Shoal.tone_next
+#check Erdos749.Shoal.recent_size
+#check Erdos749.Shoal.book
+#check Erdos749.Shoal.ray
+#check Erdos749.Shoal.free
+#check Erdos749.Shoal.store_complete
+#check Erdos749.Shoal.store_bound
+#check Erdos749.Shoal.roof
+#check Erdos749.Shoal.Roof.fill
+#check Erdos749.Shoal.far_lifts
+#check Erdos749.Shoal.screened
+#check Erdos749.Shoal.far_count
+#check Erdos749.Shoal.budget
+#check Erdos749.Shoal.traffic_bound
+#check Erdos749.Shoal.tilted
+#check Erdos749.Shoal.forward
+#check Erdos749.Shoal.drawing
+#check Erdos749.Shoal.assemble
+#check Erdos749.Shoal.house_cost
+#check Erdos749.Shoal.Ready.improve
+#check Erdos749.Shoal.village_paid
+#check Erdos749.Shoal.prefixes
+#check Erdos749.Shoal.complete
+#check Erdos749.Shoal.table
+#check Erdos749.Shoal.gain
+#check Erdos749.Shoal.gain_log
+#check Erdos749.Shoal.durable
+#print axioms Erdos749.Shoal.tone_next
+#print axioms Erdos749.Shoal.recent_size
+#print axioms Erdos749.Shoal.book
+#print axioms Erdos749.Shoal.ray
+#print axioms Erdos749.Shoal.free
+#print axioms Erdos749.Shoal.store_complete
+#print axioms Erdos749.Shoal.store_bound
+#print axioms Erdos749.Shoal.roof
+#print axioms Erdos749.Shoal.Roof.fill
+#print axioms Erdos749.Shoal.far_lifts
+#print axioms Erdos749.Shoal.screened
+#print axioms Erdos749.Shoal.far_count
+#print axioms Erdos749.Shoal.budget
+#print axioms Erdos749.Shoal.traffic_bound
+#print axioms Erdos749.Shoal.tilted
+#print axioms Erdos749.Shoal.forward
+#print axioms Erdos749.Shoal.drawing
+#print axioms Erdos749.Shoal.assemble
+#print axioms Erdos749.Shoal.house_cost
+#print axioms Erdos749.Shoal.Ready.improve
+#print axioms Erdos749.Shoal.village_paid
+#print axioms Erdos749.Shoal.prefixes
+#print axioms Erdos749.Shoal.complete
+#print axioms Erdos749.Shoal.table
+#print axioms Erdos749.Shoal.gain
+#print axioms Erdos749.Shoal.gain_log
+#print axioms Erdos749.Shoal.durable
+
+-- Wave 3: a migrating third strip and the squared-denominator complete basis
+#check Erdos749.Narrows.Short.same_body
+#check Erdos749.Narrows.Long.waste
+#check Erdos749.Narrows.sites_count
+#check Erdos749.Narrows.prelist_small
+#check Erdos749.Narrows.trial_credit
+#check Erdos749.Narrows.reserve
+#check Erdos749.Narrows.reserve_both
+#check Erdos749.Narrows.padded
+#check Erdos749.Narrows.Fair.keys
+#check Erdos749.Narrows.double
+#check Erdos749.Narrows.clean_transfer
+#check Erdos749.Narrows.store_complete
+#check Erdos749.Narrows.store_bound
+#check Erdos749.Narrows.beach_size
+#check Erdos749.Narrows.partners_single
+#check Erdos749.Narrows.far_count
+#check Erdos749.Narrows.traffic_bound
+#check Erdos749.Narrows.assemble
+#check Erdos749.Narrows.budget
+#check Erdos749.Narrows.Ready.saving
+#check Erdos749.Narrows.Ready.improve
+#check Erdos749.Narrows.prefixes
+#check Erdos749.Narrows.complete
+#check Erdos749.Narrows.table
+#check Erdos749.Narrows.beats_shoal_log
+#check Erdos749.Narrows.beats_keel_log
+#check Erdos749.Narrows.durable
+#print axioms Erdos749.Narrows.Short.same_body
+#print axioms Erdos749.Narrows.Long.waste
+#print axioms Erdos749.Narrows.sites_count
+#print axioms Erdos749.Narrows.prelist_small
+#print axioms Erdos749.Narrows.trial_credit
+#print axioms Erdos749.Narrows.reserve
+#print axioms Erdos749.Narrows.reserve_both
+#print axioms Erdos749.Narrows.padded
+#print axioms Erdos749.Narrows.Fair.keys
+#print axioms Erdos749.Narrows.double
+#print axioms Erdos749.Narrows.clean_transfer
+#print axioms Erdos749.Narrows.store_complete
+#print axioms Erdos749.Narrows.store_bound
+#print axioms Erdos749.Narrows.beach_size
+#print axioms Erdos749.Narrows.partners_single
+#print axioms Erdos749.Narrows.far_count
+#print axioms Erdos749.Narrows.traffic_bound
+#print axioms Erdos749.Narrows.assemble
+#print axioms Erdos749.Narrows.budget
+#print axioms Erdos749.Narrows.Ready.saving
+#print axioms Erdos749.Narrows.Ready.improve
+#print axioms Erdos749.Narrows.prefixes
+#print axioms Erdos749.Narrows.complete
+#print axioms Erdos749.Narrows.table
+#print axioms Erdos749.Narrows.beats_shoal_log
+#print axioms Erdos749.Narrows.beats_keel_log
+#print axioms Erdos749.Narrows.durable
+
+-- Wave 3: nested thin sets, Gaussian missing density and a shared basis.
+#check Erdos749.Estuary.shore
+#check Erdos749.Estuary.draw
+#check Erdos749.Estuary.harvest
+#check Erdos749.Estuary.arm_apart
+#check Erdos749.Estuary.stock_balance
+#check Erdos749.Estuary.read_inj
+#check Erdos749.Estuary.stock_eq
+#check Erdos749.Estuary.quota_high
+#check Erdos749.Estuary.rigid
+#check Erdos749.Estuary.plan
+#check Erdos749.Estuary.blanks_count
+#check Erdos749.Estuary.slice_hit
+#check Erdos749.Estuary.slice_size
+#check Erdos749.Estuary.thin
+#check Erdos749.Estuary.periods
+#check Erdos749.Estuary.ordinary
+#check Erdos749.Estuary.universal
+#check Erdos749.Estuary.nested
+#check Erdos749.Estuary.fixed
+#check Erdos749.Estuary.coupling
+#check Erdos749.Estuary.full
+#print axioms Erdos749.Estuary.shore
+#print axioms Erdos749.Estuary.draw
+#print axioms Erdos749.Estuary.harvest
+#print axioms Erdos749.Estuary.arm_apart
+#print axioms Erdos749.Estuary.stock_balance
+#print axioms Erdos749.Estuary.read_inj
+#print axioms Erdos749.Estuary.stock_eq
+#print axioms Erdos749.Estuary.quota_high
+#print axioms Erdos749.Estuary.rigid
+#print axioms Erdos749.Estuary.plan
+#print axioms Erdos749.Estuary.blanks_count
+#print axioms Erdos749.Estuary.slice_hit
+#print axioms Erdos749.Estuary.slice_size
+#print axioms Erdos749.Estuary.thin
+#print axioms Erdos749.Estuary.periods
+#print axioms Erdos749.Estuary.ordinary
+#print axioms Erdos749.Estuary.universal
+#print axioms Erdos749.Estuary.nested
+#print axioms Erdos749.Estuary.fixed
+#print axioms Erdos749.Estuary.coupling
+#print axioms Erdos749.Estuary.full
+
+-- Wave 3: multiscale entropy, streaming obstructions and adversarial list erasure.
+#check Erdos749.Fault.crossing
+#check Erdos749.Fault.dictionary
+#check Erdos749.Fault.total_cost
+#check Erdos749.Fault.growth
+#check Erdos749.Fault.entropy
+#check Erdos749.Fault.outlier
+#check Erdos749.Fault.projection
+#check Erdos749.Fault.scarcity
+#check Erdos749.Fault.escape
+#check Erdos749.Fault.power
+#check Erdos749.Fault.log_trade
+#check Erdos749.Fault.exposure
+#check Erdos749.Fault.density_trade
+#check Erdos749.Fault.mandatory
+#check Erdos749.Fault.mandatory_residues
+#check Erdos749.Fault.no_tail
+#check Erdos749.Fault.delay_trade
+#check Erdos749.Fault.no_delay
+#check Erdos749.Fault.portfolio
+#check Erdos749.Fault.negligible
+#check Erdos749.Fault.removed
+#check Erdos749.Fault.vanished
+#check Erdos749.Fault.prune
+#check Erdos749.Fault.avoid_iff
+#check Erdos749.Fault.eight
+#check Erdos749.Fault.eight_residues
+#print axioms Erdos749.Fault.crossing
+#print axioms Erdos749.Fault.dictionary
+#print axioms Erdos749.Fault.total_cost
+#print axioms Erdos749.Fault.growth
+#print axioms Erdos749.Fault.entropy
+#print axioms Erdos749.Fault.outlier
+#print axioms Erdos749.Fault.projection
+#print axioms Erdos749.Fault.scarcity
+#print axioms Erdos749.Fault.escape
+#print axioms Erdos749.Fault.power
+#print axioms Erdos749.Fault.log_trade
+#print axioms Erdos749.Fault.exposure
+#print axioms Erdos749.Fault.density_trade
+#print axioms Erdos749.Fault.mandatory
+#print axioms Erdos749.Fault.mandatory_residues
+#print axioms Erdos749.Fault.no_tail
+#print axioms Erdos749.Fault.delay_trade
+#print axioms Erdos749.Fault.no_delay
+#print axioms Erdos749.Fault.portfolio
+#print axioms Erdos749.Fault.negligible
+#print axioms Erdos749.Fault.removed
+#print axioms Erdos749.Fault.vanished
+#print axioms Erdos749.Fault.prune
+#print axioms Erdos749.Fault.avoid_iff
+#print axioms Erdos749.Fault.eight
+#print axioms Erdos749.Fault.eight_residues
+
+-- Wave 3: adaptive CRT digits and every logarithmic power below 6/5
+#check Erdos749.Juniper.wide
+#check Erdos749.Juniper.gather
+#check Erdos749.Juniper.bright
+#check Erdos749.Juniper.enlarge
+#check Erdos749.Juniper.boost
+#check Erdos749.Juniper.germinate
+#check Erdos749.Juniper.Lands.rise
+#check Erdos749.Juniper.extract
+#check Erdos749.Juniper.alphabet
+#check Erdos749.Juniper.orchard
+#check Erdos749.Juniper.values
+#check Erdos749.Juniper.radix
+#check Erdos749.Juniper.Radix.compress
+#check Erdos749.Juniper.coding
+#check Erdos749.Juniper.cap
+#check Erdos749.Juniper.transfer
+#check Erdos749.Juniper.Bridge.all
+#check Erdos749.Juniper.improved
+#print axioms Erdos749.Juniper.wide
+#print axioms Erdos749.Juniper.gather
+#print axioms Erdos749.Juniper.bright
+#print axioms Erdos749.Juniper.enlarge
+#print axioms Erdos749.Juniper.boost
+#print axioms Erdos749.Juniper.germinate
+#print axioms Erdos749.Juniper.Lands.rise
+#print axioms Erdos749.Juniper.extract
+#print axioms Erdos749.Juniper.alphabet
+#print axioms Erdos749.Juniper.orchard
+#print axioms Erdos749.Juniper.values
+#print axioms Erdos749.Juniper.radix
+#print axioms Erdos749.Juniper.Radix.compress
+#print axioms Erdos749.Juniper.coding
+#print axioms Erdos749.Juniper.cap
+#print axioms Erdos749.Juniper.transfer
+#print axioms Erdos749.Juniper.Bridge.all
+#print axioms Erdos749.Juniper.improved
+
+-- Wave 3: serial smooth alphabets and every fixed exponent below two
+#check Erdos749.Spruce.fallback
+#check Erdos749.Spruce.repeated
+#check Erdos749.Spruce.coding
+#check Erdos749.Spruce.space
+#check Erdos749.Spruce.ceiling
+#check Erdos749.Spruce.cap
+#check Erdos749.Spruce.price
+#check Erdos749.Spruce.transfer
+#check Erdos749.Spruce.improved
+#print axioms Erdos749.Spruce.fallback
+#print axioms Erdos749.Spruce.repeated
+#print axioms Erdos749.Spruce.coding
+#print axioms Erdos749.Spruce.space
+#print axioms Erdos749.Spruce.ceiling
+#print axioms Erdos749.Spruce.cap
+#print axioms Erdos749.Spruce.price
+#print axioms Erdos749.Spruce.transfer
+#print axioms Erdos749.Spruce.improved
+
+-- Wave 3: compressed tapes and a single global primitive event
+#check Erdos749.Cedar.Run.atom
+#check Erdos749.Cedar.Run.tensor
+#check Erdos749.Cedar.lean_weave
+#check Erdos749.Cedar.Switch.run
+#check Erdos749.Cedar.Switch.split
+#check Erdos749.Cedar.Switch.double
+#check Erdos749.Cedar.switching
+#check Erdos749.Cedar.Plan.phase_iff
+#check Erdos749.Cedar.Plan.bell_unique
+#check Erdos749.Cedar.Plan.event_unique
+#check Erdos749.Cedar.Plan.total
+#print axioms Erdos749.Cedar.Run.atom
+#print axioms Erdos749.Cedar.Run.tensor
+#print axioms Erdos749.Cedar.lean_weave
+#print axioms Erdos749.Cedar.Switch.run
+#print axioms Erdos749.Cedar.Switch.split
+#print axioms Erdos749.Cedar.Switch.double
+#print axioms Erdos749.Cedar.switching
+#print axioms Erdos749.Cedar.Plan.phase_iff
+#print axioms Erdos749.Cedar.Plan.bell_unique
+#print axioms Erdos749.Cedar.Plan.event_unique
+#print axioms Erdos749.Cedar.Plan.total
+
+-- Wave 3: Glacier — self-supporting displacement networks and angular pressure
+#check Erdos749.Glacier.turan
+#check Erdos749.Glacier.separated_rule
+#check Erdos749.Glacier.peel
+#check Erdos749.Glacier.extraction
+#check Erdos749.Glacier.finite
+#check Erdos749.Glacier.flanked
+#check Erdos749.Glacier.crossing
+#check Erdos749.Glacier.tilted
+#check Erdos749.Glacier.generic
+#check Erdos749.Glacier.nine_rate
+#check Erdos749.Glacier.density
+#check Erdos749.Glacier.nine_density
+#check Erdos749.Glacier.nine_ceiling
+#check Erdos749.Glacier.sparse
+#check Erdos749.Glacier.abundant
+#check Erdos749.Glacier.subpower_obstruction
+#print axioms Erdos749.Glacier.turan
+#print axioms Erdos749.Glacier.separated_rule
+#print axioms Erdos749.Glacier.peel
+#print axioms Erdos749.Glacier.extraction
+#print axioms Erdos749.Glacier.finite
+#print axioms Erdos749.Glacier.flanked
+#print axioms Erdos749.Glacier.crossing
+#print axioms Erdos749.Glacier.tilted
+#print axioms Erdos749.Glacier.generic
+#print axioms Erdos749.Glacier.nine_rate
+#print axioms Erdos749.Glacier.density
+#print axioms Erdos749.Glacier.nine_density
+#print axioms Erdos749.Glacier.nine_ceiling
+#print axioms Erdos749.Glacier.sparse
+#print axioms Erdos749.Glacier.abundant
+#print axioms Erdos749.Glacier.subpower_obstruction
+
+-- Wave 3: one pool of primes for every smaller octave
+#check Erdos749.Fir.binary
+#check Erdos749.Fir.full
+#check Erdos749.Fir.lift
+#check Erdos749.Fir.numbers
+#check Erdos749.Fir.spread
+#check Erdos749.Fir.stamp
+#check Erdos749.Fir.partial_code
+#check Erdos749.Fir.complete_charge
+#check Erdos749.Fir.coding
+#print axioms Erdos749.Fir.binary
+#print axioms Erdos749.Fir.full
+#print axioms Erdos749.Fir.lift
+#print axioms Erdos749.Fir.numbers
+#print axioms Erdos749.Fir.spread
+#print axioms Erdos749.Fir.stamp
+#print axioms Erdos749.Fir.partial_code
+#print axioms Erdos749.Fir.complete_charge
+#print axioms Erdos749.Fir.coding
+
+-- Wave 3: adaptive CRT alphabets and amortized switching
+#check Erdos749.Ash.distinguish
+#check Erdos749.Ash.uniform
+#check Erdos749.Ash.slopes
+#check Erdos749.Ash.range_cost
+#check Erdos749.Ash.reduce
+#check Erdos749.Ash.extend
+#check Erdos749.Ash.strata
+#check Erdos749.Ash.reach
+#check Erdos749.Ash.exchange
+#check Erdos749.Ash.income
+#check Erdos749.Ash.partial_code
+#check Erdos749.Ash.coding
+#check Erdos749.Ash.billed
+#check Erdos749.Ash.travel
+#check Erdos749.Ash.space
+#check Erdos749.Ash.ceiling
+#check Erdos749.Ash.grid
+#check Erdos749.Ash.discount
+#check Erdos749.Ash.improved
+#print axioms Erdos749.Ash.distinguish
+#print axioms Erdos749.Ash.uniform
+#print axioms Erdos749.Ash.slopes
+#print axioms Erdos749.Ash.range_cost
+#print axioms Erdos749.Ash.reduce
+#print axioms Erdos749.Ash.extend
+#print axioms Erdos749.Ash.strata
+#print axioms Erdos749.Ash.reach
+#print axioms Erdos749.Ash.exchange
+#print axioms Erdos749.Ash.income
+#print axioms Erdos749.Ash.partial_code
+#print axioms Erdos749.Ash.coding
+#print axioms Erdos749.Ash.billed
+#print axioms Erdos749.Ash.travel
+#print axioms Erdos749.Ash.space
+#print axioms Erdos749.Ash.ceiling
+#print axioms Erdos749.Ash.grid
+#print axioms Erdos749.Ash.discount
+#print axioms Erdos749.Ash.improved
+
+-- Wave 3: arbitrarily fine cyclic projections and an absolute-price complete patch
+#check Erdos749.Coral.handle
+#check Erdos749.Coral.credit
+#check Erdos749.Coral.select
+#check Erdos749.Coral.Pace.debit
+#check Erdos749.Coral.Pace.focus
+#check Erdos749.Coral.Pace.resume
+#check Erdos749.Coral.Rig.self_small
+#check Erdos749.Coral.Rig.parallel
+#check Erdos749.Coral.Rig.projective_small
+#check Erdos749.Coral.Pattern.fusion
+#check Erdos749.Coral.Cyclic.cut_bound
+#check Erdos749.Coral.Cyclic.crown_cover
+#check Erdos749.Coral.Cyclic.crown_bound
+#check Erdos749.Coral.Cyclic.crown_mixed
+#check Erdos749.Coral.many
+#check Erdos749.Coral.wheel_exists
+#check Erdos749.Coral.Docks.balance
+#check Erdos749.Coral.cascade
+#check Erdos749.Coral.shine
+#check Erdos749.Coral.coherent
+#print axioms Erdos749.Coral.handle
+#print axioms Erdos749.Coral.credit
+#print axioms Erdos749.Coral.select
+#print axioms Erdos749.Coral.Pace.debit
+#print axioms Erdos749.Coral.Pace.focus
+#print axioms Erdos749.Coral.Pace.resume
+#print axioms Erdos749.Coral.Rig.self_small
+#print axioms Erdos749.Coral.Rig.parallel
+#print axioms Erdos749.Coral.Rig.projective_small
+#print axioms Erdos749.Coral.Pattern.fusion
+#print axioms Erdos749.Coral.Cyclic.cut_bound
+#print axioms Erdos749.Coral.Cyclic.crown_cover
+#print axioms Erdos749.Coral.Cyclic.crown_bound
+#print axioms Erdos749.Coral.Cyclic.crown_mixed
+#print axioms Erdos749.Coral.many
+#print axioms Erdos749.Coral.wheel_exists
+#print axioms Erdos749.Coral.Docks.balance
+#print axioms Erdos749.Coral.cascade
+#print axioms Erdos749.Coral.shine
+#print axioms Erdos749.Coral.coherent
+
+-- Wave 3: unlinked difference alphabets, disjoint cubes and polynomial latency
+#check Erdos749.Basalt.Frame.height
+#check Erdos749.Basalt.chisel
+#check Erdos749.Basalt.Packing.cap
+#check Erdos749.Basalt.cascade
+#check Erdos749.Basalt.reveal
+#check Erdos749.Basalt.Free.lines
+#check Erdos749.Basalt.Free.alphabet
+#check Erdos749.Basalt.power
+#check Erdos749.Basalt.delay_trade
+#check Erdos749.Basalt.latency
+#check Erdos749.Basalt.windows
+#check Erdos749.Basalt.pressure
+#check Erdos749.Basalt.eight
+#check Erdos749.Basalt.eight_residues
+#check Erdos749.Basalt.lines
+#check Erdos749.Basalt.eight_gap
+#check Erdos749.Basalt.descent
+#check Erdos749.Basalt.outlier
+#check Erdos749.Basalt.entropy
+#check Erdos749.Basalt.projection
+#check Erdos749.Basalt.linear
+#check Erdos749.Basalt.uniform
+#print axioms Erdos749.Basalt.Frame.height
+#print axioms Erdos749.Basalt.chisel
+#print axioms Erdos749.Basalt.Packing.cap
+#print axioms Erdos749.Basalt.cascade
+#print axioms Erdos749.Basalt.reveal
+#print axioms Erdos749.Basalt.Free.lines
+#print axioms Erdos749.Basalt.Free.alphabet
+#print axioms Erdos749.Basalt.power
+#print axioms Erdos749.Basalt.delay_trade
+#print axioms Erdos749.Basalt.latency
+#print axioms Erdos749.Basalt.windows
+#print axioms Erdos749.Basalt.pressure
+#print axioms Erdos749.Basalt.eight
+#print axioms Erdos749.Basalt.eight_residues
+#print axioms Erdos749.Basalt.lines
+#print axioms Erdos749.Basalt.eight_gap
+#print axioms Erdos749.Basalt.descent
+#print axioms Erdos749.Basalt.outlier
+#print axioms Erdos749.Basalt.entropy
+#print axioms Erdos749.Basalt.projection
+#print axioms Erdos749.Basalt.linear
+#print axioms Erdos749.Basalt.uniform
+
+-- Wave 3: bounded-contact multiway cyclic exchange on an arbitrarily fine mesh
+#check Erdos749.Reef.gallery
+#check Erdos749.Reef.select_window
+#check Erdos749.Reef.pin
+#check Erdos749.Reef.peel
+#check Erdos749.Reef.launch
+#check Erdos749.Reef.Atlas.swing
+#check Erdos749.Reef.signed_layouts
+#check Erdos749.Reef.exchanger
+#check Erdos749.Reef.Eligible.fine
+#check Erdos749.Reef.fleet
+#check Erdos749.Reef.PassageMenu
+#check Erdos749.Reef.Exchange.menu
+#print axioms Erdos749.Reef.gallery
+#print axioms Erdos749.Reef.select_window
+#print axioms Erdos749.Reef.pin
+#print axioms Erdos749.Reef.peel
+#print axioms Erdos749.Reef.launch
+#print axioms Erdos749.Reef.Atlas.swing
+#print axioms Erdos749.Reef.signed_layouts
+#print axioms Erdos749.Reef.exchanger
+#print axioms Erdos749.Reef.Eligible.fine
+#print axioms Erdos749.Reef.fleet
+#print axioms Erdos749.Reef.PassageMenu
+#print axioms Erdos749.Reef.Exchange.menu
+
+-- Wave 3: balanced small-to-large cyclic banks with short tails on both sides
+#check Erdos749.Atoll.variance
+#check Erdos749.Atoll.budgeted
+#check Erdos749.Atoll.plan
+#check Erdos749.Atoll.balanced
+#check Erdos749.Atoll.Swap.menu
+#print axioms Erdos749.Atoll.variance
+#print axioms Erdos749.Atoll.budgeted
+#print axioms Erdos749.Atoll.plan
+#print axioms Erdos749.Atoll.balanced
+#print axioms Erdos749.Atoll.Swap.menu
+
+-- Wave 3: Marked complete patches, online tilt and universal interpolation
+#check Erdos749.Beacon.supply
+#check Erdos749.Beacon.Mark.opposite
+#check Erdos749.Beacon.sole
+#check Erdos749.Beacon.Meter.online
+#check Erdos749.Beacon.Meter.limit
+#check Erdos749.Beacon.Source.bridge
+#check Erdos749.Beacon.Source.thin
+#print axioms Erdos749.Beacon.supply
+#print axioms Erdos749.Beacon.Mark.opposite
+#print axioms Erdos749.Beacon.sole
+#print axioms Erdos749.Beacon.Meter.online
+#print axioms Erdos749.Beacon.Meter.limit
+#print axioms Erdos749.Beacon.Source.bridge
+#print axioms Erdos749.Beacon.Source.thin
+
+-- Wave 3: Triangular rotation shields and polynomial adversary menus
+#check Erdos749.Canyon.joins
+#check Erdos749.Canyon.reach
+#check Erdos749.Canyon.rotate
+#check Erdos749.Canyon.Shield.turn
+#check Erdos749.Canyon.Shield.skip
+#check Erdos749.Canyon.Roll.clearance
+#check Erdos749.Canyon.universal
+#print axioms Erdos749.Canyon.joins
+#print axioms Erdos749.Canyon.reach
+#print axioms Erdos749.Canyon.rotate
+#print axioms Erdos749.Canyon.Shield.turn
+#print axioms Erdos749.Canyon.Shield.skip
+#print axioms Erdos749.Canyon.Roll.clearance
+#print axioms Erdos749.Canyon.universal
+
+-- Wave 3: Pointwise-overlap tariffs and reversed product contacts
+#check Erdos749.Dune.supply
+#check Erdos749.Dune.Program.bargain
+#check Erdos749.Dune.Source.route
+#check Erdos749.Dune.Source.rate
+#check Erdos749.Dune.down_bound
+#check Erdos749.Dune.lifted_cover
+#check Erdos749.Dune.lifted_bound
+#check Erdos749.Dune.Source.transfer
+#print axioms Erdos749.Dune.supply
+#print axioms Erdos749.Dune.Program.bargain
+#print axioms Erdos749.Dune.Source.route
+#print axioms Erdos749.Dune.Source.rate
+#print axioms Erdos749.Dune.down_bound
+#print axioms Erdos749.Dune.lifted_cover
+#print axioms Erdos749.Dune.lifted_bound
+#print axioms Erdos749.Dune.Source.transfer
+
+-- Wave 3: Lagoon: marked flat anchors and progressive contacts
+#check Erdos749.Lagoon.two_ports
+#check Erdos749.Lagoon.mark
+#check Erdos749.Lagoon.anchor
+#check Erdos749.Lagoon.short
+#check Erdos749.Lagoon.Flight.menu
+#check Erdos749.Lagoon.Flight.relaxed
+#check Erdos749.Lagoon.supply
+#check Erdos749.Lagoon.Arsenal.order
+#check Erdos749.Lagoon.Arsenal.rate
+#check Erdos749.Lagoon.Arsenal.terminal
+#print axioms Erdos749.Lagoon.two_ports
+#print axioms Erdos749.Lagoon.mark
+#print axioms Erdos749.Lagoon.anchor
+#print axioms Erdos749.Lagoon.short
+#print axioms Erdos749.Lagoon.Flight.menu
+#print axioms Erdos749.Lagoon.Flight.relaxed
+#print axioms Erdos749.Lagoon.supply
+#print axioms Erdos749.Lagoon.Arsenal.order
+#print axioms Erdos749.Lagoon.Arsenal.rate
+#print axioms Erdos749.Lagoon.Arsenal.terminal
+
+-- Wave 3: Scree — nonnested square budgets and linear latency
+#check Erdos749.Scree.Window.bessel
+#check Erdos749.Scree.tolls
+#check Erdos749.Scree.ledger
+#check Erdos749.Scree.discounted
+#check Erdos749.Scree.reserve
+#check Erdos749.Scree.rare
+#check Erdos749.Scree.linear
+#check Erdos749.Scree.latency
+#check Erdos749.Scree.curb
+#check Erdos749.Scree.regular
+#check Erdos749.Scree.ceiling
+#check Erdos749.Scree.crossings
+#check Erdos749.Scree.nineteen
+#check Erdos749.Scree.divergent
+#print axioms Erdos749.Scree.Window.bessel
+#print axioms Erdos749.Scree.tolls
+#print axioms Erdos749.Scree.ledger
+#print axioms Erdos749.Scree.discounted
+#print axioms Erdos749.Scree.reserve
+#print axioms Erdos749.Scree.rare
+#print axioms Erdos749.Scree.linear
+#print axioms Erdos749.Scree.latency
+#print axioms Erdos749.Scree.curb
+#print axioms Erdos749.Scree.regular
+#print axioms Erdos749.Scree.ceiling
+#print axioms Erdos749.Scree.crossings
+#print axioms Erdos749.Scree.nineteen
+#print axioms Erdos749.Scree.divergent
+
+-- Wave 3: Spur — logarithmic breakpoints and sharp-order forests
+#check Erdos749.Spur.staircase
+#check Erdos749.Spur.profile
+#check Erdos749.Spur.octaves
+#check Erdos749.Spur.octaves_count
+#check Erdos749.Spur.counted
+#check Erdos749.Spur.forest
+#check Erdos749.Spur.match_order
+#check Erdos749.Spur.incompatible
+#check Erdos749.Spur.license
+#check Erdos749.Spur.mandated
+#check Erdos749.Spur.eight
+#check Erdos749.Spur.eight_debt
+#check Erdos749.Spur.eight_ceiling
+#print axioms Erdos749.Spur.staircase
+#print axioms Erdos749.Spur.profile
+#print axioms Erdos749.Spur.octaves
+#print axioms Erdos749.Spur.octaves_count
+#print axioms Erdos749.Spur.counted
+#print axioms Erdos749.Spur.forest
+#print axioms Erdos749.Spur.match_order
+#print axioms Erdos749.Spur.incompatible
+#print axioms Erdos749.Spur.license
+#print axioms Erdos749.Spur.mandated
+#print axioms Erdos749.Spur.eight
+#print axioms Erdos749.Spur.eight_debt
+#print axioms Erdos749.Spur.eight_ceiling
+
+-- Wave 3: Tide — intermediate Fourier energy, proxy loss and exact sparse probes
+#check Erdos749.Tide.plancherel
+#check Erdos749.Tide.difference
+#check Erdos749.Tide.square
+#check Erdos749.Tide.bandpass
+#check Erdos749.Tide.estimate
+#check Erdos749.Tide.price
+#check Erdos749.Tide.shore_transfer
+#check Erdos749.Tide.mismatch
+#check Erdos749.Tide.amplify
+#check Erdos749.Tide.peak
+#check Erdos749.Tide.shadow
+#check Erdos749.Tide.eviction
+#check Erdos749.Tide.reverse
+#check Erdos749.Tide.bootstrap
+#check Erdos749.Tide.coherent
+#check Erdos749.Tide.escape
+#check Erdos749.Tide.Regular.macro
+#check Erdos749.Tide.Macro.broad
+#check Erdos749.Tide.tight_iff
+#check Erdos749.Tide.Diffuse.tight
+#check Erdos749.Tide.white
+#check Erdos749.Tide.tempest
+#check Erdos749.Tide.test_iff
+#check Erdos749.Tide.probe_iff
+#print axioms Erdos749.Tide.plancherel
+#print axioms Erdos749.Tide.difference
+#print axioms Erdos749.Tide.square
+#print axioms Erdos749.Tide.bandpass
+#print axioms Erdos749.Tide.estimate
+#print axioms Erdos749.Tide.price
+#print axioms Erdos749.Tide.shore_transfer
+#print axioms Erdos749.Tide.mismatch
+#print axioms Erdos749.Tide.amplify
+#print axioms Erdos749.Tide.peak
+#print axioms Erdos749.Tide.shadow
+#print axioms Erdos749.Tide.eviction
+#print axioms Erdos749.Tide.reverse
+#print axioms Erdos749.Tide.bootstrap
+#print axioms Erdos749.Tide.coherent
+#print axioms Erdos749.Tide.escape
+#print axioms Erdos749.Tide.Regular.macro
+#print axioms Erdos749.Tide.Macro.broad
+#print axioms Erdos749.Tide.tight_iff
+#print axioms Erdos749.Tide.Diffuse.tight
+#print axioms Erdos749.Tide.white
+#print axioms Erdos749.Tide.tempest
+#print axioms Erdos749.Tide.test_iff
+#print axioms Erdos749.Tide.probe_iff
+
+-- Wave 3: Capped coverage of adversarial split lists below the square-root scale
+#check Erdos749.Hearth.safe_step
+#check Erdos749.Hearth.batch
+#check Erdos749.Hearth.Stage.step
+#check Erdos749.Hearth.Stage.land
+#check Erdos749.Hearth.plant_tail
+#check Erdos749.Hearth.plant_all
+#check Erdos749.Hearth.Small.ample
+#check Erdos749.Hearth.Growth.small
+#check Erdos749.Hearth.lists
+#check Erdos749.Hearth.cover
+#check Erdos749.Hearth.subroot
+#print axioms Erdos749.Hearth.safe_step
+#print axioms Erdos749.Hearth.batch
+#print axioms Erdos749.Hearth.Stage.step
+#print axioms Erdos749.Hearth.Stage.land
+#print axioms Erdos749.Hearth.plant_tail
+#print axioms Erdos749.Hearth.plant_all
+#print axioms Erdos749.Hearth.Small.ample
+#print axioms Erdos749.Hearth.Growth.small
+#print axioms Erdos749.Hearth.lists
+#print axioms Erdos749.Hearth.cover
+#print axioms Erdos749.Hearth.subroot
+
+-- Wave 4: Polynomial CRT resets and ordinary power arcs
+#check Erdos749.Reed.Power.rolling
+#check Erdos749.Sound.Production.peak
+#check Erdos749.Sound.arcs
+#print axioms Erdos749.Reed.Power.rolling
+#print axioms Erdos749.Sound.Production.peak
+#print axioms Erdos749.Sound.arcs
+
+-- Short renewal gaps on a single infinite sumset
+#check Erdos749.Inlet.bridge
+#check Erdos749.Inlet.renewable
+#check Erdos749.Inlet.runs
+#print axioms Erdos749.Inlet.bridge
+#print axioms Erdos749.Inlet.renewable
+#print axioms Erdos749.Inlet.runs
+
+-- Gapless ordinary density, rare peak windows and high moments.
+#check Erdos749.Basin.renewable
+#check Erdos749.Basin.basin
+#check Erdos749.Basin.moments
+#print axioms Erdos749.Basin.renewable
+#print axioms Erdos749.Basin.basin
+#print axioms Erdos749.Basin.moments
 
 -- Select by module (not namespace) so that private auxiliaries are included.
 run_cmd do
